@@ -22,7 +22,7 @@
         <nav class="liensNavigation">
             <a href="#meteo" class="actif">Météo</a>
             <a href="#inventaire">Inventaire</a>
-            <a href="#ajouterPlante">Ajouter</a>
+            <a href="#dialgueAjouterPlante">Ajouter</a>
             <a href="#statistiques">Statistiques</a>
         </nav>
 
@@ -185,14 +185,37 @@
 
      
         <section id="sectionAjouter">
-            <dialog id="ajouterPlante">
-                <form>
-                    <input type="text" name="nom" id="nom">
-                    <input type="submit" value="ajouter">
+
+            <dialog id="dialgueAjouterPlante">
+
+                <form id="formulairePlante">
+
+                    <h2>Ajouter une plante</h2>
+
+                    <input type="text" id="nom" placeholder="Nom de la plante">
+
+                    <input type="text" id="nomScientifique" placeholder="Nom scientifique">
+
+                    <input type="text" id="categorie" placeholder="Catégorie">
+
+                    <input type="text" id="exposition" placeholder="Exposition">
+
+                    <input type="text" id="arrosage" placeholder="Arrosage" >
+
+                    <input type="number" id="quantite" placeholder="Quantité" min="0" >
+
+                    <input type="number" id="prix" placeholder="Prix" min="0" >
+
+                    <input type="url" id="image" placeholder="URL de l'image" >
+
+                    <button type="submit">Ajouter</button>
+
+                    <button type="button" id="fermerDialog">Annuler</button>
 
                 </form>
 
             </dialog>
+
 
            
 
@@ -204,9 +227,7 @@
     </main>
     <footer class="footer">
 
-        <p>
-            © 2026 FloraDesk - Gestion intelligente de pépinière
-        </p>
+        <p>© 2026 FloraDesk - Gestion intelligente de pépinière</p>
 
     </footer>
 

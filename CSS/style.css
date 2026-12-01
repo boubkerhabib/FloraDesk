@@ -1,5 +1,5 @@
 
-/* ================= VARIABLES ================= */
+/* variable et body */
 
 :root {
     --primary: #3F7D58;
@@ -21,7 +21,6 @@
     --shadow: 0 5px 20px rgba(36, 75, 56, 0.08);
 }
 
-/* ================= RESET ================= */
 
 * {
     margin: 0;
@@ -40,7 +39,7 @@ body {
     line-height: 1.6;
 }
 
-/* ================= NAVBAR ================= */
+/* naviction */
 
 .navigation {
     padding: 20px 6%;
@@ -79,7 +78,7 @@ body {
     background: var(--soft-green);
 }
 
-/* ================= METEO ================= */
+/* meteo et image cover */
 
 #meteo {
     margin: 35px 5%;
@@ -103,7 +102,7 @@ body {
     margin: auto;
 }
 
-/* Recherche météo */
+/* rechirche ville meteo */
 
 #formulaireMeteo {
     display: flex;
@@ -138,7 +137,7 @@ body {
     background: var(--white);
 }
 
-/* Informations météo */
+/* information meteo */
 
 .infoVilleMeteo {
     display: flex;
@@ -171,7 +170,7 @@ body {
     color: #E5F0E6;
 }
 
-/* Cartes météo */
+/* carte meteo */
 
 .statistiqueMeteoVille {
     display: flex;
@@ -202,7 +201,7 @@ body {
     font-size: 19px;
 }
 
-/* ================= SECTIONS ================= */
+/* sections */
 
 main > section:not(#meteo) {
     margin: 55px 5%;
@@ -222,7 +221,7 @@ main > section:not(#meteo) {
     font-size: 14px;
 }
 
-/* ================= STATISTIQUES ================= */
+/* statique  */
 
 .grille-statistiques {
     display: flex;
@@ -249,7 +248,7 @@ main > section:not(#meteo) {
     transform: translateY(-5px);
 }
 
-/* ================= INVENTAIRE ================= */
+/* inventaire */
 
 .conteneur-inventaire {
     padding: 30px;
@@ -312,7 +311,7 @@ main > section:not(#meteo) {
     border-color: var(--primary);
 }
 
-/* ================= CARTES PLANTES ================= */
+/* carte de plantes */
 
 #conteneurPlantes {
     display: flex;
@@ -360,43 +359,10 @@ main > section:not(#meteo) {
     border-radius: 8px;
 }
 
-/* ================= DIALOG ================= */
+/* dyalgue */
 
-#ajouterPlante {
-    width: 90%;
-    max-width: 450px;
-    margin: auto;
-    padding: 30px;
-    border: none;
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-}
 
-#ajouterPlante::backdrop {
-    background: rgba(20, 40, 28, 0.6);
-}
-
-#ajouterPlante form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-#ajouterPlante input {
-    padding: 13px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-}
-
-#ajouterPlante input[type="submit"] {
-    background: var(--primary);
-    color: var(--white);
-    border: none;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-/* ================= FOOTER ================= */
+/* footer */
 
 .footer {
     margin-top: 60px;
@@ -407,7 +373,7 @@ main > section:not(#meteo) {
     font-size: 14px;
 }
 
-/* ================= TABLETTE ================= */
+/* tablit virsion */
 
 @media (max-width: 992px) {
 
@@ -436,7 +402,7 @@ main > section:not(#meteo) {
     }
 }
 
-/* ================= MOBILE ================= */
+/* mobile virsion */
 
 @media (max-width: 600px) {
 
