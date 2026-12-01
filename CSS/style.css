@@ -1,0 +1,522 @@
+
+/* ================= VARIABLES ================= */
+
+:root {
+    --primary: #3F7D58;
+    --dark-green: #244B38;
+    --light-green: #A8C5A0;
+    --soft-green: #E8F0E6;
+
+    --background: #F4F3EE;
+    --white: #FFFFFF;
+
+    --text: #26352C;
+    --secondary: #78847B;
+    --border: #E5E8E2;
+
+    --danger: #D95D5D;
+    --warning: #D9A441;
+
+    --radius: 12px;
+    --shadow: 0 5px 20px rgba(36, 75, 56, 0.08);
+}
+
+/* ================= RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* ================= NAVBAR ================= */
+
+.navigation {
+    padding: 20px 6%;
+    background: var(--white);
+    box-shadow: var(--shadow);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--dark-green);
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.liensNavigation {
+    display: flex;
+    gap: 12px;
+}
+
+.liensNavigation a {
+    text-decoration: none;
+    color: var(--secondary);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.liensNavigation a:hover,
+.liensNavigation a.actif {
+    color: var(--primary);
+    background: var(--soft-green);
+}
+
+/* ================= METEO ================= */
+
+#meteo {
+    margin: 35px 5%;
+    padding: 45px;
+    min-height: 380px;
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            rgba(20, 55, 37, 0.88),
+            rgba(63, 125, 88, 0.75)
+        ),
+        url("../assets/Images/photo-meteo.avif") center/cover no-repeat;
+
+    color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.superpositionMeteo {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Recherche météo */
+
+#formulaireMeteo {
+    display: flex;
+    gap: 12px;
+    max-width: 550px;
+    margin: 0 auto 45px;
+}
+
+#inputVille {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    outline: none;
+}
+
+#inputVille:focus {
+    border-color: var(--light-green);
+}
+
+#boutonRecherche {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background: var(--light-green);
+    color: var(--dark-green);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#boutonRecherche:hover {
+    background: var(--white);
+}
+
+/* Informations météo */
+
+.infoVilleMeteo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.informationsMeteo h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+#temperatureMeteo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#temperature {
+    font-size: 55px;
+}
+
+#iconeMeteo {
+    font-size: 38px;
+}
+
+#descriptionMeteo {
+    margin-top: 10px;
+    color: #E5F0E6;
+}
+
+/* Cartes météo */
+
+.statistiqueMeteoVille {
+    display: flex;
+    gap: 12px;
+}
+
+.cartVitesse,
+.cartPrecipitations,
+.cartHumidite {
+    width: 150px;
+    padding: 18px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.13);
+}
+
+.cartVitesse span,
+.cartPrecipitations span,
+.cartHumidite span {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.cartVitesse strong,
+.cartPrecipitations strong,
+.cartHumidite strong {
+    font-size: 19px;
+}
+
+/* ================= SECTIONS ================= */
+
+main > section:not(#meteo) {
+    margin: 55px 5%;
+}
+
+.entete-section {
+    margin-bottom: 25px;
+}
+
+.entete-section h2 {
+    color: var(--dark-green);
+    font-size: 25px;
+}
+
+.entete-section p {
+    color: var(--secondary);
+    font-size: 14px;
+}
+
+/* ================= STATISTIQUES ================= */
+
+.grille-statistiques {
+    display: flex;
+    gap: 20px;
+}
+
+.nombreTotalPlantes,
+.nombreCategories,
+.valeurStock,
+.nombreStockCritique {
+    width: 25%;
+    min-height: 150px;
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.nombreTotalPlantes:hover,
+.nombreCategories:hover,
+.valeurStock:hover,
+.nombreStockCritique:hover {
+    transform: translateY(-5px);
+}
+
+/* ================= INVENTAIRE ================= */
+
+.conteneur-inventaire {
+    padding: 30px;
+    background: var(--white);
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+/* Recherche et filtres */
+
+.filtresPlantes {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.inputPante {
+    width: 50%;
+    position: relative;
+}
+
+.inputPante::before {
+    content: "⌕";
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    color: var(--secondary);
+}
+
+#champRecherchePlante {
+    width: 100%;
+    height: 50px;
+    padding: 0 15px 0 48px;
+    background: #F8FAF7;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+}
+
+#champRecherchePlante:focus {
+    border-color: var(--primary);
+}
+
+#filtreCategorie,
+#triPlantes {
+    width: 25%;
+    height: 50px;
+    padding: 0 15px;
+    background: #F8FAF7;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+}
+
+#filtreCategorie:focus,
+#triPlantes:focus {
+    border-color: var(--primary);
+}
+
+/* ================= CARTES PLANTES ================= */
+
+#conteneurPlantes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+#conteneurPlantes > div {
+    width: 30%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+#conteneurPlantes > div:hover {
+    transform: translateY(-5px);
+}
+
+#conteneurPlantes img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+#conteneurPlantes h3 {
+    color: var(--dark-green);
+    font-size: 19px;
+    margin: 15px;
+}
+
+#conteneurPlantes p {
+    color: var(--secondary);
+    font-size: 14px;
+    margin: 8px 15px;
+}
+
+#conteneurPlantes p:last-child {
+    color: var(--dark-green);
+    font-weight: bold;
+    background: var(--soft-green);
+    padding: 8px;
+    border-radius: 8px;
+}
+
+/* ================= DIALOG ================= */
+
+#ajouterPlante {
+    width: 90%;
+    max-width: 450px;
+    margin: auto;
+    padding: 30px;
+    border: none;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+#ajouterPlante::backdrop {
+    background: rgba(20, 40, 28, 0.6);
+}
+
+#ajouterPlante form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#ajouterPlante input {
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#ajouterPlante input[type="submit"] {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    margin-top: 60px;
+    padding: 25px 15px;
+    background: var(--dark-green);
+    color: var(--white);
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ================= TABLETTE ================= */
+
+@media (max-width: 992px) {
+
+    .grille-statistiques {
+        flex-wrap: wrap;
+    }
+
+    .nombreTotalPlantes,
+    .nombreCategories,
+    .valeurStock,
+    .nombreStockCritique {
+        width: 45%;
+    }
+
+    .infoVilleMeteo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #conteneurPlantes > div {
+        width: 45%;
+    }
+
+    .filtresPlantes {
+        flex-wrap: wrap;
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+
+    .navigation {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .liensNavigation {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .liensNavigation a {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    #meteo {
+        margin: 20px 4%;
+        padding: 25px 18px;
+    }
+
+    #formulaireMeteo {
+        flex-direction: column;
+        margin-bottom: 30px;
+    }
+
+    #boutonRecherche {
+        width: 100%;
+    }
+
+    .statistiqueMeteoVille {
+        flex-direction: column;
+    }
+
+    .cartVitesse,
+    .cartPrecipitations,
+    .cartHumidite {
+        width: 100%;
+    }
+
+    #temperature {
+        font-size: 43px;
+    }
+
+    main > section:not(#meteo) {
+        margin: 35px 4%;
+    }
+
+    .grille-statistiques {
+        flex-direction: column;
+    }
+
+    .nombreTotalPlantes,
+    .nombreCategories,
+    .valeurStock,
+    .nombreStockCritique {
+        width: 100%;
+    }
+
+    .conteneur-inventaire {
+        padding: 18px;
+    }
+
+    .filtresPlantes {
+        flex-direction: column;
+    }
+
+    .inputPante,
+    #filtreCategorie,
+    #triPlantes {
+        width: 100%;
+    }
+
+    #conteneurPlantes {
+        flex-direction: column;
+    }
+
+    #conteneurPlantes > div {
+        width: 100%;
+    }
+}
