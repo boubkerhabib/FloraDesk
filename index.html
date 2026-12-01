@@ -1,14 +1,214 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FloraDesk</title>
-    <link rel="stylesheet" href="/CSS/style.css">
+
+    <title>FloraDesk | Tableau de bord</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+    <script src="JS/script.js" defer></script>
 </head>
+
 <body>
-    <h1>FloraDesk</h1>
-    <script src="/JS/script.js"></script>
-    
+
+    <!-- NAVBAR -->
+    <header class="navigation">
+
+        <a href="#meteo" class="logo">FloraDesk</a>
+
+        <nav class="liensNavigation">
+            <a href="#meteo" class="actif">Météo</a>
+            <a href="#inventaire">Inventaire</a>
+            <a href="#ajouterPlante">Ajouter</a>
+            <a href="#statistiques">Statistiques</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+        <section id="meteo">
+
+            <div class="superpositionMeteo">
+                <form id="formulaireMeteo">
+
+                    <input type="text" name="ville" id="inputVille" placeholder="Rechercher une ville...">
+
+                    <button type="submit" id="boutonRecherche">
+                        Rechercher
+                    </button>
+                </form>
+                <div class="infoVilleMeteo">
+
+                    <div class="informationsMeteo">
+
+                        <h2 id="villeMeteo">
+                            Casablanca, Maroc
+                        </h2>
+
+                        <div id="temperatureMeteo">
+                            <h3 id="temperature">24°C</h3>
+                            <span id="iconeMeteo"></span>
+                        </div>
+
+                        <p id="descriptionMeteo"> Ensoleillé </p>
+
+                    </div>
+
+
+
+                    <div class="statistiqueMeteoVille">
+
+                        <div class="cartVitesse">
+                            <span>Vent</span>
+                            <strong id="vitesseVent">12 km/h</strong>
+                        </div>
+
+                        <div class="cartPrecipitations">
+                            <span>Précipitations</span>
+                            <strong id="precipitations">0 mm</strong>
+                        </div>
+
+                        <div class="cartHumidite">
+                            <span>Humidite</span>
+                            <strong id="humidite">65%</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION STATISTIQUES -->
+        <section id="statistiques">
+
+            <div class="entete-section">
+
+                <div>
+                    <h2>Vue d'ensemble</h2>
+                    <p>Les chiffres clés de votre pépinière.</p>
+                </div>
+
+            </div>
+
+
+            <div id="grilleStatistiques" class="grille-statistiques">
+
+
+                <!-- TOTAL PLANTES -->
+                <div class="nombreTotalPlantes">
+
+
+
+                </div>
+
+
+                <!-- CATEGORIES -->
+                <div class="nombreCategories">
+
+
+
+                </div>
+
+
+                <!-- VALEUR STOCK -->
+                <div class="valeurStock">
+
+
+                </div>
+
+
+                <!-- STOCK CRITIQUE -->
+                <div class="nombreStockCritique">
+
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION INVENTAIRE -->
+        <section id="inventaire">
+
+            <!-- RECHERCHE ET FILTRES -->
+            <div class="conteneur-inventaire">
+
+                <div class="filtresPlantes">
+
+                    <div class="inputPante">
+                        <input type="search" name="recherchePlante" id="champRecherchePlante" placeholder="Rechercher par nom...">
+
+                    </div>
+
+
+                    <select name="categorie" id="filtreCategorie">
+
+                        <option value="toutes">Toutes</option>
+
+                    </select>
+
+
+                    <select name="tri" id="triPlantes">
+
+                        <option value="defaut">Trier par</option>
+                        <option value="nom-croissant">Nom : A - Z</option>
+                        <option value="nom-decroissant">Nom : Z - A</option>
+                        <option value="prix-croissant">Prix croissant</option>
+                        <option value="prix-decroissant">Prix décroissant</option>
+                        <option value="quantite-croissante">Quantité croissante</option>
+
+                    </select>
+
+                </div>
+                
+
+
+                <!-- AFFICHAGE DES PLANTES -->
+                <div id="conteneurPlantes">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+     
+        <section id="sectionAjouter">
+            <dialog id="ajouterPlante">
+                <form>
+                    <input type="text" name="nom" id="nom">
+                    <input type="submit" value="ajouter">
+
+                </form>
+
+            </dialog>
+
+           
+
+        </section>
+
+
+        
+        <footer class="footer">
+
+            <p>
+                © 2026 FloraDesk - Gestion intelligente de pépinière
+            </p>
+
+        </footer>
+
+    </main>
+
 </body>
 </html>
