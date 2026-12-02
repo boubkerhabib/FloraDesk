@@ -2,19 +2,29 @@ console.log("hhhhhhnndcsqnj");
 
 async function fetchPlants() {
     let response = await fetch("./plants.json");
-
+    
     let plantsAPI = await response.json(); 
-    return plantsAPI;
+    console.log(plantsAPI.plants);
+    return plantsAPI.plants;
+};
+
+function savePlante(listPlants){
+    return localStorage.setItem("plantes", JSON.stringify(listPlants));
+
+};
+function getPlantes(){
+    return JSON.parse(localStorage.getItem("plantes")) || [];
 }
-function afficherPlants(cartPlants) {
+function afficherPlants() {
+    let cartPlants = getPlantes();
 
     let conteneurPlantes = document.querySelector("#conteneurPlantes");
 
     conteneurPlantes.innerHTML = "";
 
-    cartPlants.plants.forEach(plante => {
+    cartPlants.forEach(plante => {
 
-        console.log(plante);
+        // console.log(plante);
 
         let carte = document.createElement("div");
 
@@ -42,41 +52,44 @@ function afficherPlants(cartPlants) {
     });
 };
 
-function btnAction(listPlants){
+function btnAction(){
+    let listPlants = getPlantes()
+
     let conteneurPlantes = document.querySelector("#conteneurPlantes");
     conteneurPlantes.addEventListener("click", (event) => {
-        let indexCart = event.target.closest("[data-cart]").dataset.cart;
+        let carte = event.target.closest("[data-cart]");
+        if (!carte) return;
+        let listPlants = getPlantes();   // <-- hna
+        let indexCart = carte.dataset.cart;
         let valueBtnCart = event.target.value;
-        console.log(indexCart,valueBtnCart);
-        if(valueBtnCart =="suprimer"){
-            suprimerCartInfo(indexCart,valueBtnCart,listPlants);
-            
-
-        };
-        if (valueBtnCart == "modifier"){
-            modifierCartInfo(indexCart,valueBtnCart,listPlants);
-
-
-        };
-
+        if (valueBtnCart == "suprimer") suprimerCartInfo(indexCart, valueBtnCart, listPlants);
+        if (valueBtnCart == "modifier") modifierCartInfo(indexCart, valueBtnCart, listPlants);
     });
 
 
 };
 //
-function suprimerCartInfo(index ,value,listPlants){
-    let cartPlanteClick = listPlants.plants.find(plante => plante.id == index);
-    let partCartPlanteRemove = document.querySelector(`[data-cart = ${cartPlanteClick.id}]`);
+function suprimerCartInfo(index, value, listPlants) {
+
+    let removeIndex = listPlants.findIndex(plante => plante.id == index);
+
+    if (removeIndex === -1) return;
+
+    let removeCarte = listPlants[removeIndex];
+
+    let partCartPlanteRemove = document.querySelector(`[data-cart="${removeCarte.id}"]`);
+
     partCartPlanteRemove.remove();
-    console.log(partCartPlanteRemove);
+
+    listPlants.splice(removeIndex, 1);
+
+    savePlante(listPlants);
+
     console.log(listPlants);
-
-
-    console.log(index,value);
-    
-};
+    console.log("Après suppression:", getPlantes().length);
+}
 function modifierCartInfo(index ,value,listPlants){
-    let cartPlanteClick = listPlants.plants.find(plante => plante.id == index);
+    let cartPlanteClick = listPlants.find(plante => plante.id == index);
     console.log(cartPlanteClick);
     console.log(listPlants);
     console.log(index,value);
@@ -84,6 +97,7 @@ function modifierCartInfo(index ,value,listPlants){
 // .plants[0]
 // ajouter plante
 function ajouterPlante() {
+    
     
 
     let dialgue = document.querySelector("#dialgueAjouterPlante");
@@ -100,22 +114,27 @@ function ajouterPlante() {
     
     formaile.addEventListener("submit", (event) => {
         event.preventDefault();
-        dialgue.close();
+        let listPlants = getPlantes();
         let plante = {
             id: "plt-" + Date.now(),
-            nom : document.querySelector("#nom").value,
-            nomScientifique : document.querySelector("#nomScientifique").value,
-            categorie : document.querySelector("#categorie").value,
+            name : document.querySelector("#nom").value,
+            scientificName : document.querySelector("#nomScientifique").value,
+            category : document.querySelector("#categorie").value,
             exposition : document.querySelector("#exposition").value,
-            arrosage : document.querySelector("#arrosage").value,
-            quantite : document.querySelector("#quantite").value,
-            prix : document.querySelector("#prix").value,
+            watering : document.querySelector("#arrosage").value,
+            quantity : document.querySelector("#quantite").value,
+            price : document.querySelector("#prix").value,
             image : document.querySelector("#image").value
 
-
-
+            
+            
+            
         };
-        console.log(plante);
+        listPlants.push(plante);
+        savePlante(listPlants);
+        formaile.reset();
+        dialgue.close();
+        afficherPlants();
         
     });
 
@@ -132,15 +151,17 @@ function ajouterPlante() {
 
     });
 
-}
+};
 
 
 
 async function init(){
-    let listPlants = await fetchPlants();
-    afficherPlants(listPlants);
-    btnAction(listPlants);
-    console.log(listPlants);
+    if (getPlantes().length === 0) {
+        let listPlants = await fetchPlants();
+        savePlante(listPlants);
+    }
+    afficherPlants();
+    btnAction();
     ajouterPlante();
 };
 init();
