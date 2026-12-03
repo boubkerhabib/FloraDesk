@@ -81,6 +81,7 @@ function suprimerCartInfo(index, value, listPlants) {
     // console.log(cartSuprimerClick,indexCartSuprimerClick);
     listPlants.splice(indexCartSuprimerClick,1);
     savePlante(listPlants);
+    statistiquePlanles()
     afficherPlants();
     
 };
@@ -164,6 +165,7 @@ function ajouterPlante() {
             
             listPlants.push(plante);
             
+            
         } else {
             let plante = {
                 
@@ -198,8 +200,10 @@ function ajouterPlante() {
         formaile.reset();
         
         dialgue.close();
+        statistiquePlanles()
         
         afficherPlants("Tous");
+
         
     });
     
@@ -228,6 +232,8 @@ function setCatigory() {
         `;
 
     });
+
+    return categoryList;
 
 };
 
@@ -291,6 +297,7 @@ function statistiquePlanles() {
 
 
     let listPlants = getPlantes();
+    console.log(setCatigory());
 
     let totalPlante = document.querySelector(".nombreTotalPlantes");
     let CATEGORIES = document.querySelector(".nombreCategories");
@@ -301,13 +308,19 @@ function statistiquePlanles() {
 
 
     let total = listPlants.length;
-    let categories = 15;
+    let categories = setCatigory().length-1;
 
 
-    let valeurStock = "100045Dh";
+    let valeurStock = 0;
+    listPlants.forEach((plante) => {
+        valeurStock += plante.price*plante.quantity;
+        
+    });
+   
 
 
-    let stockCritique = 152;
+    
+    let stockCritique = listPlants.filter((plante) => plante.quantity <= 5);
 
 
     totalPlante.innerHTML = `
@@ -327,8 +340,9 @@ function statistiquePlanles() {
 
     StockCritique.innerHTML = `
         <h3>Stock critique</h3>
-        <p>${stockCritique}</p>
+        <p>${stockCritique.length}</p>
     `;
+    
 }
 
 async function init(){
