@@ -268,6 +268,24 @@ function setTriPlanles() {
         afficherPlants("Tous",listPlants);
     });
 };
+function inputRechirchPlantes() {
+    let tablePlantesRecherch = [];
+    let searchPlantes = document.querySelector("#champRecherchePlante");
+
+    searchPlantes.addEventListener("input", () => {
+
+        let listPlants = getPlantes();
+
+        let valeur = searchPlantes.value.toLowerCase();
+
+        tablePlantesRecherch = listPlants.filter(plante =>
+            plante.name.toLowerCase().includes(valeur)
+        );
+
+        console.log(tablePlantesRecherch);
+        afficherPlants("Tous",tablePlantesRecherch);
+    });
+}
 
 function statistiquePlanles() {
 
@@ -325,5 +343,6 @@ async function init(){
     setCatigory();
     filtreCategorie(); 
     setTriPlanles();
+    inputRechirchPlantes();
 };
 init();
