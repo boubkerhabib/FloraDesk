@@ -16,41 +16,45 @@ function getPlantes(){
     return JSON.parse(localStorage.getItem("plantes")) || [];
 }
 // afficher les plantes
-function afficherPlants() {
+function afficherPlants(categorySelected = "Tous") {
     let cartPlants = getPlantes();
     statistiquePlanles();
+    console.log(categorySelected);
+
 
     let conteneurPlantes = document.querySelector("#conteneurPlantes");
 
     conteneurPlantes.innerHTML = "";
 
     cartPlants.forEach(plante => {
+        if (categorySelected === "Tous" || categorySelected === plante.category){
 
-        // console.log(plante);
+            let carte = document.createElement("div");
+    
+            carte.setAttribute("data-cart", plante.id);
+    
+            carte.innerHTML = `
+                <h3>${plante.name}</h3>
+    
+                <img src="${plante.image}" alt="${plante.name}" height="100" width="100">
+    
+                <p>${plante.scientificName}</p>
+                <p>Catégorie : ${plante.category}</p>
+                <p>Exposition : ${plante.exposition}</p>
+                <p>Arrosage : ${plante.watering}</p>
+                <p>Prix : ${plante.price} DH</p>
+                <p>Quantité : ${plante.quantity}</p>
+                <div id="btnsCart">
+                    <button id="boutonSupprimer" value="suprimer">Supprimer</button>
+                    <button id="boutonModifier" value="modifier">Modifier</button>
+                <div>
+    
+            `;
+    
+            conteneurPlantes.append(carte);
+        };
 
-        let carte = document.createElement("div");
 
-        carte.setAttribute("data-cart", plante.id);
-
-        carte.innerHTML = `
-            <h3>${plante.name}</h3>
-
-            <img src="${plante.image}" alt="${plante.name}" height="100" width="100">
-
-            <p>${plante.scientificName}</p>
-            <p>Catégorie : ${plante.category}</p>
-            <p>Exposition : ${plante.exposition}</p>
-            <p>Arrosage : ${plante.watering}</p>
-            <p>Prix : ${plante.price} DH</p>
-            <p>Quantité : ${plante.quantity}</p>
-            <div id="btnsCart">
-                <button id="boutonSupprimer" value="suprimer">Supprimer</button>
-                <button id="boutonModifier" value="modifier">Modifier</button>
-            <div>
-
-        `;
-
-        conteneurPlantes.append(carte);
     });
 };
 // btn de modifier et suprimer
@@ -195,7 +199,7 @@ function ajouterPlante() {
         
         dialgue.close();
         
-        afficherPlants();
+        afficherPlants("Tous");
         
     });
     
@@ -217,6 +221,7 @@ function setCatigory() {
     });
 
     console.log(categoryList);
+    listFiltreCategorie.innerHTML = "";
     categoryList.forEach(cate => {
         listFiltreCategorie.innerHTML += `
             <option value="${cate}">${cate}</option>
@@ -225,6 +230,15 @@ function setCatigory() {
     });
 
 };
+function filtreCategorie() {
+    let listFiltreCategorie = document.querySelector("#filtreCategorie");
+
+    listFiltreCategorie.addEventListener("change", () => {
+        let categorySelected = listFiltreCategorie.value;
+
+        afficherPlants(categorySelected);
+    });
+}
 
 function statistiquePlanles() {
 
@@ -274,9 +288,11 @@ async function init(){
         let listPlants = await fetchPlants();
         savePlante(listPlants);
     }
-    afficherPlants();
+
+    afficherPlants("Tous");
     btnAction();
     ajouterPlante();
-    setCatigory() 
+    setCatigory();
+    filtreCategorie(); 
 };
 init();
