@@ -16,8 +16,8 @@ function getPlantes(){
     return JSON.parse(localStorage.getItem("plantes")) || [];
 }
 // afficher les plantes
-function afficherPlants(categorySelected = "Tous") {
-    let cartPlants = getPlantes();
+function afficherPlants(categorySelected = "Tous",planteTri = getPlantes()) {
+    let cartPlants = planteTri;
     statistiquePlanles();
     console.log(categorySelected);
 
@@ -230,6 +230,7 @@ function setCatigory() {
     });
 
 };
+
 function filtreCategorie() {
     let listFiltreCategorie = document.querySelector("#filtreCategorie");
 
@@ -239,6 +240,34 @@ function filtreCategorie() {
         afficherPlants(categorySelected);
     });
 }
+function setTriPlanles() {
+    let choiseTriPlantes = document.querySelector("#triPlantes");
+
+    let listPlants = getPlantes();
+    choiseTriPlantes.addEventListener("change", () => {
+
+        let triSelected = choiseTriPlantes.value;
+
+        if (triSelected === "nomCroissant") {
+            listPlants.sort((a, b) => a.name.localeCompare(b.name));
+        }else if (triSelected === "nomDecroissant") {
+            listPlants.sort((a, b) => b.name.localeCompare(a.name));
+        }else if (triSelected === "prixCroissant") {
+            listPlants.sort((a, b) => Number(a.price) - Number(b.price));
+        }else if (triSelected === "prixDecroissant") {
+            listPlants.sort((a, b) => Number(b.price) - Number(a.price));
+        }else if (triSelected === "quantiteCroissante") {
+            listPlants.sort((a, b) => Number(a.quantity) - Number(b.quantity));
+        }else if (triSelected === "quantiteDecroissante") {
+            listPlants.sort((a, b) => Number(b.quantity) - Number(a.quantity));
+        }else if (triSelected === "defaut") {
+            return listPlants ;
+        }
+
+        console.log(listPlants);
+        afficherPlants("Tous",listPlants);
+    });
+};
 
 function statistiquePlanles() {
 
@@ -249,6 +278,7 @@ function statistiquePlanles() {
     let CATEGORIES = document.querySelector(".nombreCategories");
     let valeurStockSold = document.querySelector(".valeurStock");
     let StockCritique = document.querySelector(".nombreStockCritique");
+
 
 
 
@@ -294,5 +324,6 @@ async function init(){
     ajouterPlante();
     setCatigory();
     filtreCategorie(); 
+    setTriPlanles();
 };
 init();
