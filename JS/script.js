@@ -15,8 +15,10 @@ function savePlante(listPlants){
 function getPlantes(){
     return JSON.parse(localStorage.getItem("plantes")) || [];
 }
+// afficher les plantes
 function afficherPlants() {
     let cartPlants = getPlantes();
+    statistiquePlanles();
 
     let conteneurPlantes = document.querySelector("#conteneurPlantes");
 
@@ -51,7 +53,7 @@ function afficherPlants() {
         conteneurPlantes.append(carte);
     });
 };
-
+// btn de modifier et suprimer
 function btnAction(){
     let listPlants = getPlantes()
 
@@ -70,90 +72,202 @@ function btnAction(){
 };
 //
 function suprimerCartInfo(index, value, listPlants) {
-
-    let removeIndex = listPlants.findIndex(plante => plante.id == index);
-
-    if (removeIndex === -1) return;
-
-    let removeCarte = listPlants[removeIndex];
-
-    let partCartPlanteRemove = document.querySelector(`[data-cart="${removeCarte.id}"]`);
-
-    partCartPlanteRemove.remove();
-
-    listPlants.splice(removeIndex, 1);
-
+    let indexCartSuprimerClick = listPlants.findIndex(plante => plante.id == index);
+    if (indexCartSuprimerClick === -1) return ;
+    // console.log(cartSuprimerClick,indexCartSuprimerClick);
+    listPlants.splice(indexCartSuprimerClick,1);
     savePlante(listPlants);
-
-    console.log(listPlants);
-    console.log("Après suppression:", getPlantes().length);
-}
-function modifierCartInfo(index ,value,listPlants){
-    let cartPlanteClick = listPlants.find(plante => plante.id == index);
-    console.log(cartPlanteClick);
-    console.log(listPlants);
-    console.log(index,value);
+    afficherPlants();
+    
 };
+let idPlanteModifier = null;
+function modifierCartInfo(index ,value,listPlants){
+    let dialgue = document.querySelector("#dialgueAjouterPlante");
+    let cartModiferClick = listPlants.find(plante => plante.id == index);
+    console.log(cartModiferClick);
+    if (!cartModiferClick) return;
+    document.querySelector("#nom").value = cartModiferClick.name;
+    document.querySelector("#nomScientifique").value = cartModiferClick.scientificName;
+    document.querySelector("#categorie").value = cartModiferClick.category;
+    document.querySelector("#exposition").value = cartModiferClick.exposition;
+    document.querySelector("#arrosage").value = cartModiferClick.watering;
+    document.querySelector("#quantite").value = cartModiferClick.quantity;
+    document.querySelector("#prix").value = cartModiferClick.price;
+    document.querySelector("#image").value = cartModiferClick.image;
+    idPlanteModifier = index;
+    dialgue.showModal();
+    
+  
+    
+
+
+
+
+};
+
 // .plants[0]
 // ajouter plante
+// ajouter plante
+
 function ajouterPlante() {
-    
-    
 
     let dialgue = document.querySelector("#dialgueAjouterPlante");
-
     let boutonAjouter = document.querySelector('[href="#dialgueAjouterPlante"]');
-
     let boutonFermer = document.querySelector("#fermerDialog");
     let formaile = document.querySelector("#formulairePlante");
 
-
-    console.log(dialgue);
-    console.log(boutonAjouter);
-
-    
-    formaile.addEventListener("submit", (event) => {
-        event.preventDefault();
-        let listPlants = getPlantes();
-        let plante = {
-            id: "plt-" + Date.now(),
-            name : document.querySelector("#nom").value,
-            scientificName : document.querySelector("#nomScientifique").value,
-            category : document.querySelector("#categorie").value,
-            exposition : document.querySelector("#exposition").value,
-            watering : document.querySelector("#arrosage").value,
-            quantity : document.querySelector("#quantite").value,
-            price : document.querySelector("#prix").value,
-            image : document.querySelector("#image").value
-
-            
-            
-            
-        };
-        listPlants.push(plante);
-        savePlante(listPlants);
-        formaile.reset();
-        dialgue.close();
-        afficherPlants();
-        
-    });
-
-
-    
     boutonAjouter.addEventListener("click", (event) => {
+
+        event.preventDefault();
+        
+        idPlanteModifier = null;
+
+        formaile.reset();
+
         dialgue.showModal();
 
     });
 
-    boutonFermer.addEventListener("click", function() {
-
+    boutonFermer.addEventListener("click", () => {
         dialgue.close();
+    });
+
+    formaile.addEventListener("submit", (event) => {
+
+        event.preventDefault();
+        
+        let listPlants = getPlantes();
+
+
+
+        if (idPlanteModifier === null) {
+            let plante = {
+                
+                id: "plt-" + Date.now(),
+                
+                name: document.querySelector("#nom").value,
+                scientificName: document.querySelector("#nomScientifique").value,
+                category: document.querySelector("#categorie").value,
+                exposition: document.querySelector("#exposition").value,
+                watering: document.querySelector("#arrosage").value,
+                quantity: document.querySelector("#quantite").value,
+                price: document.querySelector("#prix").value,
+                image: document.querySelector("#image").value
+                
+            };
+            
+            console.log("ajouter");
+            
+            listPlants.push(plante);
+            
+        } else {
+            let plante = {
+                
+                id: idPlanteModifier,
+                
+                name: document.querySelector("#nom").value,
+                scientificName: document.querySelector("#nomScientifique").value,
+                category: document.querySelector("#categorie").value,
+                exposition: document.querySelector("#exposition").value,
+                watering: document.querySelector("#arrosage").value,
+                quantity: document.querySelector("#quantite").value,
+                price: document.querySelector("#prix").value,
+                image: document.querySelector("#image").value
+                
+            };
+            
+            console.log("Modifier");
+            
+            let indexRech = listPlants.findIndex(
+                plante => plante.id == idPlanteModifier
+            );
+            
+            if (indexRech === -1) return;
+            
+            listPlants[indexRech] = plante;
+            
+        }
+        
+        savePlante(listPlants);
+        idPlanteModifier = null;
+        
+        formaile.reset();
+        
+        dialgue.close();
+        
+        afficherPlants();
+        
+    });
+    
+}
+
+
+
+function setCatigory() {
+    let listFiltreCategorie = document.querySelector("#filtreCategorie");
+    console.log(listFiltreCategorie);
+    let listPlants = getPlantes();
+
+    let categoryList = ["Tous"];
+
+    listPlants.forEach(plante => {
+        if (!categoryList.includes(plante.category)) {
+            categoryList.push(plante.category);
+        }
+    });
+
+    console.log(categoryList);
+    categoryList.forEach(cate => {
+        listFiltreCategorie.innerHTML += `
+            <option value="${cate}">${cate}</option>
+        `;
 
     });
 
 };
 
+function statistiquePlanles() {
 
+
+    let listPlants = getPlantes();
+
+    let totalPlante = document.querySelector(".nombreTotalPlantes");
+    let CATEGORIES = document.querySelector(".nombreCategories");
+    let valeurStockSold = document.querySelector(".valeurStock");
+    let StockCritique = document.querySelector(".nombreStockCritique");
+
+
+
+    let total = listPlants.length;
+    let categories = 15;
+
+
+    let valeurStock = "100045Dh";
+
+
+    let stockCritique = 152;
+
+
+    totalPlante.innerHTML = `
+        <h3>Total plantes</h3>
+        <p>${total}</p>
+    `;
+
+    CATEGORIES.innerHTML = `
+        <h3>Catégories</h3>
+        <p>${categories}</p>
+    `;
+
+    valeurStockSold.innerHTML = `
+        <h3>Valeur du stock</h3>
+        <p>${valeurStock} DH</p>
+    `;
+
+    StockCritique.innerHTML = `
+        <h3>Stock critique</h3>
+        <p>${stockCritique}</p>
+    `;
+}
 
 async function init(){
     if (getPlantes().length === 0) {
@@ -163,5 +277,6 @@ async function init(){
     afficherPlants();
     btnAction();
     ajouterPlante();
+    setCatigory() 
 };
 init();
