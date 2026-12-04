@@ -1,4 +1,120 @@
 console.log("hhhhhhnndcsqnj");
+function inputRecharcherVilleMeteo() {
+    let formulaireMeteoVille = document.querySelector("#formulaireMeteo");
+
+    formulaireMeteoVille.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        let inputVille = document.querySelector("#inputVille");
+        let ville = inputVille.value.trim();
+
+        if (!ville) return;
+
+        let coordonnees = await fetchMeteoCoordinnerParVille(ville);
+
+        if (coordonnees === null) return;
+
+        
+        
+        
+        
+    });
+    // console.log(ville);
+    // return ville;
+};
+
+async function fetchMeteoCoordinnerParVille(ville) {
+    console.log(ville);
+    let response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${ville}`);
+
+    let indexMeteo = await response.json();
+
+    if (!indexMeteo.results || indexMeteo.results.length === 0) {
+        console.log("ville ne trouve pas");
+        return;
+    }
+
+    let indexLatitude = indexMeteo.results[0].latitude;
+    let indexLongitude = indexMeteo.results[0].longitude;
+
+    let indexVille = {
+        latitude: indexLatitude,
+        longitude: indexLongitude
+    };
+
+    console.log(indexVille);
+
+    fetchInfoMeteoVilleParCoordinner(indexVille);
+
+
+    
+};
+async function fetchInfoMeteoVilleParCoordinner(indexVille){
+    
+    let response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${indexVille.latitude}&longitude=${indexVille.longitude}&current=temperature_2m,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation`);
+    let meteoInfoVille = await response.json();
+    meteoOption(meteoInfoVille);
+
+    
+};
+function meteoOption(meteoInfoVille){
+    let listMeteoOption = [];
+    let Temperature = {
+        name : "temperatur",
+        valeur :meteoInfoVille.current.temperature_2m,
+        units :meteoInfoVille.hourly_units.temperature_2m,
+
+    }
+    listMeteoOption.push(Temperature);
+    let Vent = {
+        name : "vent",
+        valeur :meteoInfoVille.current.wind_speed_10m,
+        units :meteoInfoVille.hourly_units.wind_speed_10m,
+
+    }
+    listMeteoOption.push(Vent);
+    let Precipitations = {
+        name : "Précipitations",
+        valeur :meteoInfoVille.hourly.precipitation[0],
+        units :meteoInfoVille.hourly_units.precipitation,
+
+    }
+    listMeteoOption.push(Precipitations);
+    let Humidite = {
+        name : "Humidité",
+        valeur :meteoInfoVille.hourly.relative_humidity_2m[0],
+        units :meteoInfoVille.hourly_units.relative_humidity_2m,
+
+    }
+    listMeteoOption.push(Humidite);
+    
+
+
+    // console.log(listMeteoOption,meteoInfoVille);
+    afficherMeteoOption(listMeteoOption);
+    
+
+
+}
+function afficherMeteoOption(listMeteoOption) {
+    let getStatistiqueMeteoVille = document.querySelector(".statistiqueMeteoVille");
+
+    let statistiqueMeteoVilleDiv = document.querySelector("#temperatureMeteo");
+
+    let listDiv = [statistiqueMeteoVilleDiv,...getStatistiqueMeteoVille.querySelectorAll("div")];
+
+    console.log(listDiv);
+    let index = 0;
+
+    listDiv.forEach(meteoDivOption => {
+        meteoDivOption.querySelector("span").textContent = listMeteoOption[index].name;
+        meteoDivOption.querySelector("strong").textContent = `${listMeteoOption[index].valeur} ${listMeteoOption[index].units}`;
+        index++;
+    });
+};
+
+
+//=======================================================
 
 async function fetchPlants() {
     let response = await fetch("./plants.json");
@@ -346,6 +462,12 @@ function statistiquePlanles() {
 }
 
 async function init(){
+    inputRecharcherVilleMeteo();
+   
+    
+
+    
+    //=================================
     if (getPlantes().length === 0) {
         let listPlants = await fetchPlants();
         savePlante(listPlants);
