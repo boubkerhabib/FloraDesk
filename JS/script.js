@@ -10,7 +10,7 @@ function inputRecharcherVilleMeteo() {
 
         if (!ville) return;
 
-        let coordonnees = await fetchMeteoCoordinnerParVille(ville);
+        let coordonnees = await fetchCoordonneesVille(ville);
 
         if (coordonnees === null) return;
 
@@ -23,37 +23,81 @@ function inputRecharcherVilleMeteo() {
     // return ville;
 };
 
-async function fetchMeteoCoordinnerParVille(ville) {
+async function fetchCoordonneesVille(ville) {
     console.log(ville);
-    let response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${ville}`);
+    try{
+        let response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${ville}`);
+        if (!response.ok) {
+            throw new Error("Erreur de chargement");
+        }
+        let infoVille = await response.json();
+    
+    
+        if (!infoVille.results || infoVille.results.length === 0) {
+            console.log("ville ne trouve pas");
+            return;
+        }
+        coordonneesMeteoVille(infoVille,ville);
 
-    let indexMeteo = await response.json();
+    }catch(error){
+        console.error("error:",error.message);
 
-    if (!indexMeteo.results || indexMeteo.results.length === 0) {
-        console.log("ville ne trouve pas");
-        return;
+    } finally{
+        console.log("fin de traitement")
     }
 
-    let indexLatitude = indexMeteo.results[0].latitude;
-    let indexLongitude = indexMeteo.results[0].longitude;
-
-    let indexVille = {
-        latitude: indexLatitude,
-        longitude: indexLongitude
-    };
-
-    console.log(indexVille);
-
-    fetchInfoMeteoVilleParCoordinner(indexVille);
 
 
     
 };
-async function fetchInfoMeteoVilleParCoordinner(indexVille){
+function coordonneesMeteoVille(infoVille,ville){
     
-    let response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${indexVille.latitude}&longitude=${indexVille.longitude}&current=temperature_2m,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation`);
-    let meteoInfoVille = await response.json();
-    meteoOption(meteoInfoVille);
+    let afficherNomVille = document.querySelector("#villeMeteo").querySelector("strong");
+
+
+    let afficherPays = document.querySelector("#villeMeteo").querySelector("span");
+    afficherNomVille.textContent = ville;
+
+    afficherPays.textContent = infoVille.results[0].country;
+
+    let indexLatitude = infoVille.results[0].latitude;
+    let indexLongitude = infoVille.results[0].longitude;
+
+    let coordonneesVille = {
+        latitude: indexLatitude,
+        longitude: indexLongitude
+    };
+
+    console.log(coordonneesVille);
+
+    fetchInfoMeteoVilleParCoordonnees(coordonneesVille);
+
+}
+
+
+
+
+
+
+
+
+
+async function fetchInfoMeteoVilleParCoordonnees(indexVille){
+    
+    try{
+        let response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${indexVille.latitude}&longitude=${indexVille.longitude}&current=temperature_2m,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation`);
+        if(!response.ok){
+            throw new Error("Erreur de chargement");
+        };
+        let meteoInfoVille = await response.json();
+        meteoOption(meteoInfoVille);
+
+    }catch(error){
+        console.error("error:",error.message);
+
+    }finally{
+        console.log("fin de traitement");
+    }
 
     
 };
@@ -111,17 +155,29 @@ function afficherMeteoOption(listMeteoOption) {
         meteoDivOption.querySelector("strong").textContent = `${listMeteoOption[index].valeur} ${listMeteoOption[index].units}`;
         index++;
     });
-};
+}
 
 
 //=======================================================
 
 async function fetchPlants() {
-    let response = await fetch("./plants.json");
-    
-    let plantsAPI = await response.json(); 
-    console.log(plantsAPI.plants);
-    return plantsAPI.plants;
+    try{
+        let response = await fetch("./plants.json");
+        if (!response.ok){
+            throw new Error("Erreur de chargement");
+        };
+        let plantsAPI = await response.json(); 
+        console.log(plantsAPI.plants);
+        return plantsAPI.plants;
+
+
+    }catch(error){
+        console.error("error:",error.message);
+
+
+    }finally{
+        console.log("fin de traitement");
+    }
 };
 
 function savePlante(listPlants){
@@ -152,15 +208,15 @@ function afficherPlants(categorySelected = "Tous",planteTri = getPlantes()) {
             carte.innerHTML = `
                 <h3>${plante.name}</h3>
     
-                <img src="${plante.image}" alt="${plante.name}" height="100" width="100">
+                <img src="${plante.image}" alt="${plante.name}">
     
                 <p>${plante.scientificName}</p>
                 <p>Catégorie : ${plante.category}</p>
                 <p>Exposition : ${plante.exposition}</p>
                 <p>Arrosage : ${plante.watering}</p>
                 <p>Prix : ${plante.price} DH</p>
-                <p>Quantité : ${plante.quantity}</p>
-                <div id="btnsCart">
+                <p style="background-color: ${plante.quantity <= 5 ? 'gold' : 'transparent'}">Quantité : ${plante.quantity}</p>
+                <div class="btnsCart">
                     <button id="boutonSupprimer" value="suprimer">Supprimer</button>
                     <button id="boutonModifier" value="modifier">Modifier</button>
                 <div>
@@ -184,27 +240,44 @@ function btnAction(){
         let listPlants = getPlantes();   // <-- hna
         let indexCart = carte.dataset.cart;
         let valueBtnCart = event.target.value;
-        if (valueBtnCart == "suprimer") suprimerCartInfo(indexCart, valueBtnCart, listPlants);
-        if (valueBtnCart == "modifier") modifierCartInfo(indexCart, valueBtnCart, listPlants);
+        if (valueBtnCart == "suprimer") {
+            let suprimerValid = window.prompt("Enter 'suprimerCart' pour la validation");
+
+            if (suprimerValid === "suprimerCart") {
+                suprimerCartInfo(indexCart, listPlants);
+            } else {
+                return;
+            }
+        }
+        
+
+        
+        if (valueBtnCart == "modifier") modifierCartInfo(indexCart, listPlants);
     });
 
 
 };
 //
-function suprimerCartInfo(index, value, listPlants) {
+function suprimerCartInfo(index, listPlants) {
     let indexCartSuprimerClick = listPlants.findIndex(plante => plante.id == index);
     if (indexCartSuprimerClick === -1) return ;
     // console.log(cartSuprimerClick,indexCartSuprimerClick);
     listPlants.splice(indexCartSuprimerClick,1);
     savePlante(listPlants);
+    Swal.fire({
+        title: "Bravo !",
+        text: "Votre plante a été suprimer avec succès",
+        icon: "success",
+        confirmButtonText: "OK"
+    });
     statistiquePlanles()
     afficherPlants();
     
 };
 let idPlanteModifier = null;
-function modifierCartInfo(index ,value,listPlants){
+function modifierCartInfo(indexId ,listPlants){
     let dialgue = document.querySelector("#dialgueAjouterPlante");
-    let cartModiferClick = listPlants.find(plante => plante.id == index);
+    let cartModiferClick = listPlants.find(plante => plante.id == indexId);
     console.log(cartModiferClick);
     if (!cartModiferClick) return;
     document.querySelector("#nom").value = cartModiferClick.name;
@@ -215,8 +288,9 @@ function modifierCartInfo(index ,value,listPlants){
     document.querySelector("#quantite").value = cartModiferClick.quantity;
     document.querySelector("#prix").value = cartModiferClick.price;
     document.querySelector("#image").value = cartModiferClick.image;
-    idPlanteModifier = index;
+    idPlanteModifier = indexId;
     dialgue.showModal();
+    document.querySelector("#formulairePlante").querySelector("[type='submit']").textContent = "save";
     
   
     
@@ -256,6 +330,9 @@ function ajouterPlante() {
     formaile.addEventListener("submit", (event) => {
 
         event.preventDefault();
+        if (!validationFormulaire()) {
+            return;
+        }
         
         let listPlants = getPlantes();
 
@@ -280,9 +357,17 @@ function ajouterPlante() {
             console.log("ajouter");
             
             listPlants.push(plante);
+            Swal.fire({
+                title: "Bravo !",
+                text: "Votre plante a été ajoutée avec succès",
+                icon: "success",
+                confirmButtonText: "OK"
+            });
             
             
         } else {
+
+
             let plante = {
                 
                 id: idPlanteModifier,
@@ -307,6 +392,12 @@ function ajouterPlante() {
             if (indexRech === -1) return;
             
             listPlants[indexRech] = plante;
+            Swal.fire({
+                title: "Bravo !",
+                text: "Votre plante a été modifer avec succes",
+                icon: "success",
+                confirmButtonText: "OK"
+            });
             
         }
         
@@ -324,6 +415,55 @@ function ajouterPlante() {
     });
     
 }
+function validationFormulaire() {
+
+    let nom = document.querySelector("#nom").value.trim();
+    let nomScientifique = document.querySelector("#nomScientifique").value.trim();
+    let categorie = document.querySelector("#categorie").value.trim();
+    let exposition = document.querySelector("#exposition").value.trim();
+    let arrosage = document.querySelector("#arrosage").value.trim();
+    let quantite = document.querySelector("#quantite").value;
+    let prix = document.querySelector("#prix").value;
+
+    
+    let nomRegex = /^[a-zA-ZÀ-ÿ\s'-]+$/;
+    let scientifiqueRegex = /^[a-zA-ZÀ-ÿ\s'-]+$/;
+    let texteRegex = /^[a-zA-ZÀ-ÿ\s'-]+$/;
+    
+    if (!nomRegex.test(nom)) {
+        console.log("Nom ne valide pas");
+        return false;
+    };
+    
+    if (!scientifiqueRegex.test(nomScientifique)) {
+        console.log("Nom scientifique ne valide pas");
+        return false;
+    };
+    
+    if (!texteRegex.test(categorie)) {
+        console.log("Catégorie ne valide pas");
+        return false;
+    };
+    
+    if (!texteRegex.test(exposition)) {
+        console.log("Exposition  ne valide pas");
+        return false;
+    };
+    
+    if (!nomRegex.test(arrosage)) {
+        console.log("Arrosage ne valide pas");
+        return false;
+    };
+    
+    if (quantite === "" || Number(quantite) < 0) {
+        return false;
+    };
+    
+    if (prix === "" || Number(prix) < 0) {
+        return false;
+    };
+    return true;
+};
 
 
 
@@ -400,9 +540,7 @@ function inputRechirchPlantes() {
 
         let valeur = searchPlantes.value.toLowerCase();
 
-        tablePlantesRecherch = listPlants.filter(plante =>
-            plante.name.toLowerCase().includes(valeur)
-        );
+        tablePlantesRecherch = listPlants.filter(plante => plante.name.toLowerCase().includes(valeur));
 
         console.log(tablePlantesRecherch);
         afficherPlants("Tous",tablePlantesRecherch);
@@ -427,11 +565,11 @@ function statistiquePlanles() {
     let categories = setCatigory().length-1;
 
 
-    let valeurStock = 0;
-    listPlants.forEach((plante) => {
-        valeurStock += plante.price*plante.quantity;
-        
-    });
+    let valeurStock = listPlants.reduce((total,plante) => {
+        return total + (Number(plante.price)*Number(plante.quantity));
+    },0);
+
+
    
 
 
@@ -462,15 +600,11 @@ function statistiquePlanles() {
 }
 
 async function init(){
-    inputRecharcherVilleMeteo();
-   
-    
-
-    
+    inputRecharcherVilleMeteo(); 
     //=================================
     if (getPlantes().length === 0) {
         let listPlants = await fetchPlants();
-        savePlante(listPlants);
+        savePlante(listPlants);    
     }
 
     afficherPlants("Tous");

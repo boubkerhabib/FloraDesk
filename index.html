@@ -9,6 +9,10 @@
     <title>FloraDesk | Tableau de bord</title>
 
     <link rel="stylesheet" href="CSS/style.css">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
     <script src="JS/script.js" defer></script>
 </head>
 
@@ -45,13 +49,15 @@
 
                     <div class="informationsMeteo">
 
-                        <h2 id="villeMeteo">
-                            Casablanca, Maroc
-                        </h2>
+                        <div id="villeMeteo"> 
+                            <span>Maroc</span>
+                            <strong>Casablanca</strong>
+                        </div>
 
                         <div id="temperatureMeteo">
-                            <h3 id="temperature">24°C</h3>
-                            <span id="iconeMeteo"></span>
+                            <span>temperature</span>
+                            <strong>25°C</strong>
+                            
                         </div>
 
                         <p id="descriptionMeteo"> Ensoleillé </p>
@@ -64,17 +70,17 @@
 
                         <div class="cartVitesse">
                             <span>Vent</span>
-                            <strong id="vitesseVent">12 km/h</strong>
+                            <strong>12 km/h</strong>
                         </div>
 
                         <div class="cartPrecipitations">
-                            <span>Précipitations</span>
-                            <strong id="precipitations">0 mm</strong>
+                            <span>Precipitations</span>
+                            <strong>10 mm</strong>
                         </div>
 
                         <div class="cartHumidite">
                             <span>Humidite</span>
-                            <strong id="humidite">65%</strong>
+                            <strong>65%</strong>
                         </div>
 
                     </div>
@@ -93,7 +99,7 @@
 
                 <div>
                     <h2>Vue d'ensemble</h2>
-                    <p>Les chiffres clés de votre pépinière.</p>
+                    <p>Les chiffres cles de votre pepiniere.</p>
                 </div>
 
             </div>
@@ -161,11 +167,12 @@
                     <select name="tri" id="triPlantes">
 
                         <option value="defaut">Trier par</option>
-                        <option value="nom-croissant">Nom : A - Z</option>
-                        <option value="nom-decroissant">Nom : Z - A</option>
-                        <option value="prix-croissant">Prix croissant</option>
-                        <option value="prix-decroissant">Prix décroissant</option>
-                        <option value="quantite-croissante">Quantité croissante</option>
+                        <option value="nomCroissant">Nom : A - Z</option>
+                        <option value="nomDecroissant">Nom : Z - A</option>
+                        <option value="prixCroissant">Prix croissant</option>
+                        <option value="prixDecroissant">Prix decroissant</option>
+                        <option value="quantiteCroissante">Quantite croissante</option>
+                        <option value="quantiteDecroissante">Quantite decroissante</option>
 
                     </select>
 
@@ -191,22 +198,31 @@
                 <form id="formulairePlante">
 
                     <h2>Ajouter une plante</h2>
+                    <label for="nom">Nom de la plante</label>
+                    <input type="text" id="nom">
 
-                    <input type="text" id="nom" placeholder="Nom de la plante">
+                    <label for="nomScientifique">Nom scientifique</label>
+                    <input type="text" id="nomScientifique">
 
-                    <input type="text" id="nomScientifique" placeholder="Nom scientifique">
+                    <label for="Catégorie">Catégorie</label>
+                    <input type="text" id="categorie">
 
-                    <input type="text" id="categorie" placeholder="Catégorie">
 
-                    <input type="text" id="exposition" placeholder="Exposition">
+                    <label for="Exposition">Exposition</label>
+                    <input type="text" id="exposition">
 
-                    <input type="text" id="arrosage" placeholder="Arrosage" >
+                    <label for="Arrosage">Arrosage</label>
+                    <input type="text" id="arrosage">
 
-                    <input type="number" id="quantite" placeholder="Quantité" min="0" >
+                    <label for="Quantité">Quantité</label>
+                    <input type="number" id="quantite">
 
-                    <input type="number" id="prix" placeholder="Prix" min="0" >
+                    <label for="Prix">Prix</label>
+                    <input type="number" id="prix">
 
-                    <input type="url" id="image" placeholder="URL de l'image" >
+
+                    <label for="URL de l'image">URL de l'image</label>
+                    <input type="url" id="image">
 
                     <button type="submit">Ajouter</button>
 
@@ -227,7 +243,7 @@
     </main>
     <footer class="footer">
 
-        <p>© 2026 FloraDesk - Gestion intelligente de pépinière</p>
+        <p>© 2026 FloraDesk - Gestion intelligente de pepiniere</p>
 
     </footer>
 
